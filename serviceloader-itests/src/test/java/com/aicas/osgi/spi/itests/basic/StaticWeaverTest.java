@@ -126,9 +126,8 @@ public class StaticWeaverTest extends AbstractTest
     assertEquals(Bundle.ACTIVE, consumer.getState());
     awaitOutputContainsAfter(outputOffset, V2_PROVIDER_MESSAGE);
 
-    // unsupported class can be called without exception.
-    Class<?> streamConsumer = consumer.loadClass(STREAM_CONSUMER);
-    streamConsumer.getMethod("loadFirstProvider").invoke(null);
+    consumer.loadClass(UNSUPPORTED_API_CONSUMER + "$DirectStream")
+      .getMethod("loadFirstProvider").invoke(null);
 
     consumer.stop();
     provider.stop();

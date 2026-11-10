@@ -61,13 +61,6 @@ public class ServiceLoaderWeavingHook implements WeavingHook
     weaverBundle_ = FrameworkUtil.getBundle(ServiceLoaderWeaver.class);
     // Loading the analysis enum from weave() would also re-enter this hook.
     WiringAnalysis.values();
-    // These entries are available before any class enters the registered hook.
-    wiringAnalyses_.putIfAbsent(activator_.getBundle(0).adapt(BundleWiring.class),
-                                WiringAnalysis.SKIP);
-    wiringAnalyses_.putIfAbsent(activator_.getMediatorBundle().adapt(BundleWiring.class),
-                                WiringAnalysis.SKIP);
-    wiringAnalyses_.putIfAbsent(weaverBundle_.adapt(BundleWiring.class),
-                                WiringAnalysis.SKIP);
   }
 
 
