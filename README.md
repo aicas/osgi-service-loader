@@ -18,7 +18,7 @@ also provides metadata-free discovery for existing bundles that use
 | `serviceloader-weaver` | ASM-based bytecode transformer that transforms supported `java.util.ServiceLoader` calls to the `ServiceLoader` proxy. |
 | `serviceloader-mediator` | OSGi bundle containing the activator, metadata trackers, provider registry, weaving-hook registration, and proxy `ServiceLoader`. |
 | `serviceloader-itests` | Integration tests that start an embedded Felix framework. |
-| `serviceloader-realworld-itests` |Bnd/Felix compatibility tests for third-party APIs and providers, including JAXB, JSON, Mail, Validation, REST, Persistence, and WebSocket. |
+| `serviceloader-realworld-itests` | Bnd compatibility tests on Felix and Equinox for third-party APIs and providers, including JAXB, JSON, Mail, Validation, REST, Persistence, and WebSocket. |
 | `example` | Example SPI, consumer, provider, fragment, module-info and OSGi-service-registry bundles. |
 
 
@@ -44,19 +44,23 @@ Build the mediator and the project modules it requires:
 mvn -pl serviceloader-mediator -am package
 ```
 
-Run the integration suite:
+Run the integration suite on both Felix and Equinox:
 
 ```sh
 mvn -pl serviceloader-itests -am verify
 ```
 
-Run the real-world compatibility suite:
+The complete suite runs once per framework in separate JVMs. Reports are written
+under `serviceloader-itests/target/failsafe-reports/felix/` and
+`serviceloader-itests/target/failsafe-reports/equinox/`.
+
+Run the real-world compatibility suite on both Felix and Equinox:
 
 ```sh
 mvn -pl serviceloader-realworld-itests -am verify
 ```
 
-Both integration suites build their required modules and start Felix
+Both integration suites build their required modules and start their frameworks
 automatically; no separately installed OSGi runtime is needed for testing.
 
 ## Install in an OSGi framework
@@ -162,11 +166,11 @@ identify that class's OSGi bundle.
 ## Static weaving
 
 Packaging `serviceloader-weaver` also creates an executable
-`serviceloader-weaver-<version>-jar-with-dependencies.jar`. Use it to weave a
+`serviceloader-static-weaver-<version>.jar`. Use it to weave a
 OSGi bundle before installation:
 
 ```text
-java -jar serviceloader-weaver-<version>-jar-with-dependencies.jar input.jar [output-directory]
+java -jar serviceloader-static-weaver-<version>.jar input.jar [output-directory]
 ```
 
 The weaver does not verify JAR signatures, including those in embedded JARs.

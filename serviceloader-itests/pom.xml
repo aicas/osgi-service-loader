@@ -21,6 +21,12 @@
       <version>7.0.5</version>
     </dependency>
     <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.osgi</artifactId>
+      <version>3.23.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
       <groupId>org.osgi</groupId>
       <artifactId>osgi.core</artifactId>
       <version>${osgi.core.version}</version>
@@ -87,7 +93,7 @@
     </dependency>
     <dependency>
       <groupId>com.aicas.osgi.testbundle</groupId>
-      <artifactId>serviceloader-consumer-update-example</artifactId>
+      <artifactId>serviceloader-update-consumer</artifactId>
       <version>${revision}</version>
     </dependency>
     <dependency>
@@ -171,13 +177,38 @@
         <artifactId>maven-failsafe-plugin</artifactId>
         <executions>
           <execution>
+            <id>felix</id>
             <goals>
               <goal>integration-test</goal>
               <goal>verify</goal>
             </goals>
+            <configuration>
+              <reportsDirectory>${project.build.directory}/failsafe-reports/felix</reportsDirectory>
+              <summaryFile>${project.build.directory}/failsafe-reports/felix/failsafe-summary.xml</summaryFile>
+              <classpathDependencyExcludes combine.children="append">
+                <classpathDependencyExclude>org.eclipse.platform:org.eclipse.osgi</classpathDependencyExclude>
+              </classpathDependencyExcludes>
+            </configuration>
+          </execution>
+          <execution>
+            <id>equinox</id>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+            <configuration>
+              <reportsDirectory>${project.build.directory}/failsafe-reports/equinox</reportsDirectory>
+              <summaryFile>${project.build.directory}/failsafe-reports/equinox/failsafe-summary.xml</summaryFile>
+              <classpathDependencyExcludes combine.children="append">
+                <classpathDependencyExclude>org.apache.felix:org.apache.felix.framework</classpathDependencyExclude>
+              </classpathDependencyExcludes>
+            </configuration>
           </execution>
         </executions>
         <configuration>
+          <redirectTestOutputToFile>true</redirectTestOutputToFile>
+          <forkCount>1</forkCount>
+          <reuseForks>true</reuseForks>
           <includes>
             <include>**/*Test.java</include>
           </includes>
@@ -191,7 +222,7 @@
             <classpathDependencyExclude>com.aicas.osgi.example:serviceloader-osgi-client</classpathDependencyExclude>
             <classpathDependencyExclude>com.aicas.osgi.testbundle:serviceloader-embedded-consumer</classpathDependencyExclude>
             <classpathDependencyExclude>com.aicas.osgi.testbundle:serviceloader-embedded-consumer-bundle</classpathDependencyExclude>
-            <classpathDependencyExclude>com.aicas.osgi.testbundle:serviceloader-consumer-update-example</classpathDependencyExclude>
+            <classpathDependencyExclude>com.aicas.osgi.testbundle:serviceloader-update-consumer</classpathDependencyExclude>
             <classpathDependencyExclude>com.aicas.osgi.example:serviceloader-provider-metadata</classpathDependencyExclude>
             <classpathDependencyExclude>com.aicas.osgi.testbundle:serviceloader-provider-update-example</classpathDependencyExclude>
             <classpathDependencyExclude>com.aicas.osgi.testbundle:serviceloader-provider-moduleinfo-update-example</classpathDependencyExclude>
